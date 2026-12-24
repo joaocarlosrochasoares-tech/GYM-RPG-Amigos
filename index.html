@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>GYM RPG v8.7</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#061a10">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="GYM RPG">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="icon" href="icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=8.7">
+  <script src="config.js?v=8.7"></script>
+  <script>
+    if (window.PROFILE && window.PROFILE.isFriendsApp) {
+      document.querySelectorAll('link[rel="icon"],link[rel="apple-touch-icon"]').forEach(function (el) { el.href = '/GYM-RPG/icon-192.png'; });
+    }
+    if (window.PROFILE && window.PROFILE.theme === 'midina') {
+      document.documentElement.setAttribute('data-theme', 'midina');
+      document.title = window.PROFILE.isFriendsApp ? 'GYM RPG · Liga de Amigos' : 'GYM RPG - Midina';
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.content = '#061224';
+    } else if (window.PROFILE && window.PROFILE.isFriendsApp) {
+      document.title = 'GYM RPG · Liga de Amigos';
+    }
+    if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+      addEventListener('load', () => navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {}));
+    }
+    window.GYM_CLOUD = {
+      clientId: '114168499507-k34ql5rbtp84toedtj87at8jrobjim6j.apps.googleusercontent.com'
+    };
+  </script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+    <defs>
+      <filter id="blueShift" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="1 0 0 0 0  0.22 0.55 0.15 0 0  -0.35 0.75 0.95 0 0  0 0 0 1 0"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <canvas id="appBg"></canvas>
+  <header id="topbar" class="topbar"></header>
+  <main id="m"></main>
+  <nav id="bnav" aria-label="Navegação principal"></nav>
+  <div id="t" aria-live="polite"></div>
+
+  <script src="app.js?v=8.7"></script>
+</body>
+</html>
