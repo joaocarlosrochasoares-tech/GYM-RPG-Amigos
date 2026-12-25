@@ -9,7 +9,7 @@
   const PROF_KEY = 'gymrpg_friend_profile_v1';
   const JOAO_BASE = '/GYM-RPG/media/';
   const MIDINA_BASE = '/GYM-RPG-Lov/media/';
-  const DEFAULT_FB_URL = 'https://gym-rpg-casal-default-rtdb.europe-west1.firebasedatabase.app';
+  const DEFAULT_FB_URL = 'https://gym-rpg-casal-6f1d8-default-rtdb.europe-west1.firebasedatabase.app';
 
   const MALE_CFG = {
     theme: 'joao',
