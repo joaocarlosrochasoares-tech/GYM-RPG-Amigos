@@ -1,14 +1,14 @@
 /* ==========================================================================
-   GYM RPG v9.4 — Service Worker Partilhado (João, Midina & Liga de Amigos)
+   GYM RPG v9.5 — Service Worker Partilhado (João, Midina & Liga de Amigos)
    - Código (HTML/CSS/JS/JSON): Stale-While-Revalidate (arranque instantâneo
      da cache + atualização silenciosa em segundo plano).
    - Vídeos MP4 & Imagens: Cache persistente (gymrpg_media_v1) com suporte
      total a pedidos Range (206 Partial Content) — nunca volta a descarregar!
    ========================================================================== */
 
-const VERSION = 'v9.4';
+const VERSION = 'v9.5';
 const MEDIA_CACHE = 'gymrpg_media_v1';
-const MAX_MEDIA_ENTRIES = 85;
+const MAX_MEDIA_ENTRIES = 150;
 const _warmingVideos = new Set();
 
 function getCachePrefix() {
@@ -23,10 +23,10 @@ function getCachePrefix() {
 const CORE_ASSETS = [
   './',
   './index.html',
-  './style.css',
   './config.js',
-  './app.js',
   './manifest.json',
+  '/GYM-RPG/style.css',
+  '/GYM-RPG/app.js',
 ];
 
 self.addEventListener('install', event => {
